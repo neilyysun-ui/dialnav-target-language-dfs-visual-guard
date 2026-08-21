@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "freeze_version": "v32_final_run_freeze_v1",
+  "created_utc": "2026-08-15T05:59:18.293961+00:00",
+  "upstream_repository": "https://github.com/happilee12/RAINbow.git",
+  "upstream_commit": "4ef165fad77e675026958e16d9e516e523192a33",
+  "authorization": {
+    "train_cv_gate": "artifacts/analysis/v32a_ambiguity_guard_cv_gate_v1.json",
+    "train_cv_gate_sha256": "a5f86b9d56b89b1c37634ecaf7c80d418e1df1c924b0beb92c3e65dd47f63192",
+    "train_cv_passed": true,
+    "val_seen_authorized": true,
+    "val_unseen_authorized": true,
+    "test_authorized": true,
+    "test_execution_limit_for_this_freeze": 1
+  },
+  "runtime_files": {
+    "external/RAINbow_v32/holistic/main.py": "24de5f19e6d4695bda0539ede73338f86d50151637d1f2d7d497ceb53e77b151",
+    "external/RAINbow_v32/holistic/ModularNavigator.py": "1f854a19bd771d4946c93aefd996af08a7160e1d841ab400731e4752e973b5db",
+    "external/RAINbow_v32/holistic/holistic_utils/dialog_control.py": "8d619603ae6f9ad78eab47079fc55a959c7c2f894279d7fd2cc17ad10406861e",
+    "external/RAINbow_v32/holistic/holistic_models/VisualSignatureVerifier.py": "8e4be3a8e020f12933bc54e247a8199d8caec8dce95b33d1a5b3260472943abd",
+    "external/RAINbow_v32/holistic/parser.py": "c6604f51a87b55de80c6662954e71c6907ae53ad1d40e85fcddd1f7b292beca0",
+    "scripts/run_holistic_variant_v32.sh": "0e7cd4aa766099e4ee5e9ca5da25a2eedcced9bf26c1900f4a2e352669e1eca2",
+    "configs/v32_a_ambiguity_guard.env": "e47944a45787dfddac1f6db6a66b066261575d8cb8ff901deaf2a877c5d9476a",
+    "configs/v22_a_visual_signature_full.env": "a8715ab4fbf343d14ec83dd4cc3af07b6998630ad98d4690c468451af732494d"
+  },
+  "execution_files": {
+    "scripts/create_v32_final_manifest.py": "670fbc41784d6033cf649e2571cc5357b9aa4160ace1f0f1f6e1223a395cd492",
+    "scripts/run_v32_final_split.sh": "d5fada1dc3f8fb057957570534b0007c75e771b5b09741f39784fd6a362a6416",
+    "scripts/wait_and_run_v32_test.sh": "a10bbd90769ed3eed321d8226f6dd5decfdfa750792091cdc3fb5f157a5926e1",
+    "scripts/audit_route_verify_run.py": "93c42c272ffdbeb565628a62ea5c8d2b508677aec981246c40cde22797d6ea83",
+    "scripts/audit_public_test_run.py": "32b2565a2de15cfd09439684aa5f67ab2e6e780a2217ab5a795fdc7c358c4876",
+    "scripts/audit_v32_ambiguity_guard.py": "2e980a2db6bbc2a1ab589d75d06101a350b3e83d43ab38bd8b6daf47f32b7dde",
+    "scripts/build_submission.py": "0460de4e61bbb717655cb2577175a01d90dfdd32f6649d8a07fd9fcce195f9ce"
+  },
+  "model_sha256": {
+    "nav_rainbow": "48739ee6404c2f4c03b656daf19014292741a5881fca8ec18a79cef0df7da9df",
+    "q_rainbow": "be22d8dbe4e0cefaec059c43b44f7e2a198d758fb4623e73ee85100b39d3d976",
+    "a_rainbow": "78b00a49b93114acb3babc748469f15c6a79ab85c0f3c1d7d9e4e056b69ff031",
+    "loc_rainbow.pth": "21bfcb6ecb865cc6939da708b453c172d05664fc76161cb2e60965cc82114213",
+    "ViT-B-16.pt": "5806e77cd80f8b59890b7e101eabd078d9fb84e6937f9e85e4ecb61988df416f"
+  },
+  "data_and_feature_sha256": {
+    "val_seen.json": "84e2471d55181d3c584889e5854ece2327b9f2a29af6fccea8ca2e2ecb01753e",
+    "val_unseen.json": "fa841a01d28ad168ed279b6185e6ef764e1e17cd6c7f3637726a68306a9b232d",
+    "test_public.json": "6435365f1e817ea974f2e4f0d3a49ebeab96c114a4371a4f642bd45a24ab0b76",
+    "clip_b16_views_v1.hdf5": "46195e86f29b8c367749d6f74e5d9033e635e227b87e144ddfee22dfc4040860"
+  },
+  "frozen_parameters": {
+    "target_threshold": 0.24636824429035187,
+    "description_threshold": 0.25656741857528687,
+    "ambiguity_margin": 1.12,
+    "target_description_limit": 5,
+    "max_action_len": 450,
+    "batch_size": 1,
+    "seed": 0
+  },
+  "adaptation_after_official_validation_forbidden": true,
+  "adaptation_after_test_forbidden": true,
+  "v32_selection_used_official_validation": false,
+  "v32_selection_used_released_test": false,
+  "repository_had_prior_official_split_exposure": true,
+  "exposure_disclosure": "Earlier project versions accessed official validation and released Test. V32 was selected and frozen only by repeated train CV; official results from this execution may not change V32.",
+  "pre_run_source_freeze_scope": "V32-specific files listed in runtime_files/source_freeze; not the entire inherited RAINbow dependency tree.",
+  "transitive_release_source_hash_timing": "The public artifact manifest hashes redistributed transitive source after execution; these hashes are not backdated as a pre-run freeze."
+}

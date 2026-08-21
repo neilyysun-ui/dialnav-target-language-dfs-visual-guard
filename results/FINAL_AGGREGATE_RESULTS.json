@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "method": "v32_target_omission_ambiguity_guard",
+  "test_score": null,
+  "test_score_disclosure": "Hidden organizer ranking Score is unknown; released-Test SR is not Score.",
+  "train_only_cv": {
+    "gate_version": "v32_target_omission_ambiguity_guard_cv_v1",
+    "disclosure": "Repeated train-only 30-scan CV. No official validation, released Test input, Test output, or leaderboard metric is used.",
+    "episodes": 806,
+    "scan_clusters": 30,
+    "folds": [
+      {
+        "fold": 0,
+        "episodes": 271,
+        "score_percent": 98.1549815498155,
+        "sr_percent": 98.1549815498155,
+        "score_gain_vs_v28_points": 26.614436207765905,
+        "sr_gain_vs_v28_points": 23.985239852398525,
+        "mean_dialogs": 1.0,
+        "mean_steps": 125.78966789667896
+      },
+      {
+        "fold": 1,
+        "episodes": 301,
+        "score_percent": 96.2624584717608,
+        "sr_percent": 96.34551495016612,
+        "score_gain_vs_v28_points": 28.373533648215897,
+        "sr_gain_vs_v28_points": 25.91362126245847,
+        "mean_dialogs": 1.0,
+        "mean_steps": 148.37209302325581
+      },
+      {
+        "fold": 2,
+        "episodes": 234,
+        "score_percent": 99.85431235431236,
+        "sr_percent": 100.0,
+        "score_gain_vs_v28_points": 22.52093462382325,
+        "sr_gain_vs_v28_points": 19.65811965811966,
+        "mean_dialogs": 1.0,
+        "mean_steps": 95.36752136752136
+      }
+    ],
+    "score_percent": 97.94157455447778,
+    "sr_percent": 98.01488833746899,
+    "score_gain_vs_v28_points": 26.08293367542454,
+    "sr_gain_vs_v28_points": 23.449131513647643,
+    "score_gain_vs_v28_scan_cluster_95_ci_points": [
+      22.14472581729689,
+      30.272404273742342
+    ],
+    "strict_stops": 720,
+    "recovery_stops": 68,
+    "ordinary_policy_fallbacks": 0,
+    "ambiguity_guard_rejections": 370,
+    "false_candidate_guard_rejections": 3,
+    "checks": {
+      "exactly_806_episodes": true,
+      "exactly_30_scan_clusters": true,
+      "score_above_v28_every_fold": true,
+      "sr_above_v28_every_fold": true,
+      "aggregate_score_at_least_85": true,
+      "aggregate_sr_at_least_90": true,
+      "score_ci_lower_positive_vs_v28": true,
+      "mean_dialogs_at_most_1_10_every_fold": true,
+      "mean_steps_below_160_every_fold": true,
+      "all_compliance_audits_passed": true,
+      "zero_false_strict_stops": true,
+      "zero_false_recovery_stops": true,
+      "zero_unproven_recovery_stops": true,
+      "zero_qfp_events": true,
+      "known_collision_guarded": true
+    },
+    "passed": true,
+    "bootstrap_samples": 10000,
+    "seed": 20260830
+  },
+  "official_splits": {
+    "val_seen": {
+      "episodes": 91,
+      "sr_percent": 95.6043956043956,
+      "mean_steps": 121.57142857142857,
+      "mean_dialogs": 1.0,
+      "strict_stops": 79,
+      "recovery_stops": 9,
+      "false_strict_stops": 1,
+      "false_recovery_stops": 0,
+      "qfp_events": 0,
+      "target_description_source_counts": {
+        "goal_only_online_qg": 91
+      },
+      "strict_audit_passed": false,
+      "score_percent": 95.6043956043956
+    },
+    "val_unseen": {
+      "episodes": 241,
+      "sr_percent": 97.9253112033195,
+      "mean_steps": 114.10373443983403,
+      "mean_dialogs": 1.0,
+      "strict_stops": 202,
+      "recovery_stops": 34,
+      "false_strict_stops": 0,
+      "false_recovery_stops": 0,
+      "qfp_events": 0,
+      "target_description_source_counts": {
+        "goal_only_online_qg": 241
+      },
+      "strict_audit_passed": true,
+      "score_percent": 97.7962194559705
+    },
+    "test": {
+      "episodes": 285,
+      "sr_percent": 96.84210526315789,
+      "mean_steps": 126.83508771929824,
+      "mean_dialogs": 1.0,
+      "strict_stops": 254,
+      "recovery_stops": 31,
+      "false_strict_stops": 9,
+      "false_recovery_stops": 0,
+      "qfp_events": 0,
+      "target_description_source_counts": {
+        "goal_only_online_qg": 285
+      },
+      "strict_audit_passed": false
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-08-20",
+  "team": "SE team",
+  "method": "Target-Language DFS with Visual Ambiguity Guard",
+  "internal_implementation_id": "v32_target_omission_ambiguity_guard",
+  "newly_trained_v32_weights": false,
+  "statement": "The submitted method is a deterministic controller over frozen pretrained components. The files below are the exact unmodified runtime weights.",
+  "total_bytes": 8231552612,
+  "files": [
+    {
+      "path": "weights/nav_rainbow",
+      "bytes": 2175092876,
+      "sha256": "48739ee6404c2f4c03b656daf19014292741a5881fca8ec18a79cef0df7da9df",
+      "role": "official RAINbow DST Navigator checkpoint",
+      "origin": "organizer-released RAINbow assets"
+    },
+    {
+      "path": "weights/q_rainbow",
+      "bytes": 1926099986,
+      "sha256": "be22d8dbe4e0cefaec059c43b44f7e2a198d758fb4623e73ee85100b39d3d976",
+      "role": "official RAINbow LANA question-generation checkpoint",
+      "origin": "organizer-released RAINbow assets"
+    },
+    {
+      "path": "weights/a_rainbow",
+      "bytes": 1926099986,
+      "sha256": "78b00a49b93114acb3babc748469f15c6a79ab85c0f3c1d7d9e4e056b69ff031",
+      "role": "official RAINbow LANA answer-generation checkpoint",
+      "origin": "organizer-released RAINbow assets"
+    },
+    {
+      "path": "weights/loc_rainbow.pth",
+      "bytes": 1853422686,
+      "sha256": "21bfcb6ecb865cc6939da708b453c172d05664fc76161cb2e60965cc82114213",
+      "role": "official RAINbow GTL localizer checkpoint",
+      "origin": "organizer-released RAINbow assets"
+    },
+    {
+      "path": "weights/ViT-B-16.pt",
+      "bytes": 350837078,
+      "sha256": "5806e77cd80f8b59890b7e101eabd078d9fb84e6937f9e85e4ecb61988df416f",
+      "role": "OpenAI CLIP ViT-B/16 checkpoint for current-panorama STOP verification",
+      "origin": "OpenAI CLIP model distribution"
+    }
+  ],
+  "code_upstream": {
+    "repository": "https://github.com/happilee12/RAINbow.git",
+    "commit": "4ef165fad77e675026958e16d9e516e523192a33"
+  },
+  "redistribution": "Private organizer delivery only. Do not push these binaries to GitHub; retain all upstream license and data-use terms."
+}

@@ -1,0 +1,9 @@
+# Python interpreter: 3.10.20. Core packages recorded for the final execution
+# follow. Install upstream RAINbow's full environment and Matterport3D as well.
+torch==2.10.0
+numpy==1.23.5
+networkx==2.5.1
+h5py==3.11.0
+transformers==4.30.0
+clip==1.0
+ftfy==6.1.1

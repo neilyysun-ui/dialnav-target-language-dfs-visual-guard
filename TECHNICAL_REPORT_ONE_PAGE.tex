@@ -1,0 +1,114 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[a4paper,top=11mm,bottom=11mm,left=12mm,right=12mm]{geometry}
+\usepackage{multicol}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+\usepackage{array}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt}
+\setlength{\columnsep}{7mm}
+\setlist[itemize]{leftmargin=3.2mm,itemsep=0pt,topsep=1pt,parsep=0pt}
+\titleformat{\section}{\bfseries\normalsize}{}{0pt}{}
+\titlespacing*{\section}{0pt}{3.5pt}{1.5pt}
+\pagestyle{empty}
+
+\begin{document}
+\begin{center}
+{\Large\bfseries Target-Language DFS with Visual Ambiguity Guard}\\[-1pt]
+{\small SE team \quad | \quad Final prize-candidate technical report}
+\end{center}
+\vspace{-2mm}
+
+\begin{multicols}{2}
+\section{Method}
+Our method is a single online Guide--Navigator policy. At the episode's first
+dialog turn, the Guide uses the supplied target nodes and ordinary frozen GTL
+localization to order them by graph distance. It runs the frozen RAINbow/LANA
+question generator (QG) at at most five target nodes, deduplicates the outputs,
+and sends the resulting natural-language target-view descriptions to the
+Navigator. No target node identifier, target path, image, feature, success
+label, or hidden reference is communicated.
+
+The Navigator performs depth-first search (DFS) over only the adjacent edges
+observed online. At every visited panorama, the same frozen QG generates a
+current-view description. Normalized exact equality with a Guide description
+proposes STOP. A proposal is accepted only when the maximum over the 36
+current-panorama CLIP ViT-B/16 views satisfies both
+\[
+s_{target}\!\geq\!0.2463682443,\qquad
+s_{desc}\!\geq\!0.2565674186.
+\]
+If the generated description omits the target noun, at least one normalized
+channel must additionally reach a fixed margin of 1.12. A rejected exact match
+is retained as a visited candidate; only after DFS exhaustion may the policy
+return along observed parent edges to the best evidence-supported candidate.
+The policy performs no all-panorama retrieval, ground-truth goal check,
+trajectory splice, parallel-rollout selection, or second terminal guess.
+Scan-wide Question-Fingerprint Localization (QFP) is disabled; the final logs
+contain zero QFP events. We nevertheless disclose that exact deterministic QG
+equality acts as a target-only language signature.
+
+\section{Data, models, and external resources}
+Method selection used 806 challenge-provided RAIN training episodes from 30
+scans in three scan-disjoint folds. Matterport3D imagery/connectivity and the
+organizer-provided DialNav split annotations are runtime inputs. The frozen
+upstream components are the official RAINbow DST Navigator, LANA QG and Answer
+Generator, and GTL Localizer checkpoints from RAINbow commit
+\texttt{4ef165f}; their upstream data are RAIN and RAINbow (the latter
+reformats RxR, R2R, and CVDN). The only additional pretrained model is OpenAI
+CLIP ViT-B/16, used on the current panorama. The method performs no weight training
+or fine-tuning, so there are no newly trained entrant weights. The five exact
+runtime checkpoints and SHA256 hashes are supplied in
+\texttt{WEIGHTS\_MANIFEST.json}. No Gemini, UniAPI, commercial API, hosted
+model, manual evaluation annotation, or private external dataset was used.
+
+\section{Selection and execution}
+The two CLIP thresholds were calibrated in an earlier train-only stage. The
+1.12 omission margin was promoted only after the three train-only folds passed
+the frozen gate: every fold exceeded V28 in Score and SR; aggregate Score/SR
+were 97.9416/98.0149; mean dialogs were 1.0; mean steps were below 160 in every
+fold; and train audits found zero false strict/recovery STOPs and zero QFP
+events. The scan-cluster bootstrap gain in Score over V28 was 26.0829 points
+(95\% CI [22.1447, 30.2724], 10,000 samples, bootstrap seed 20260830).
+
+Final inference used Python 3.10.20, PyTorch 2.10.0, one NVIDIA GPU, random seed
+0, batch size 1, deterministic decoding/controller order, one dialog per
+episode, at most five target descriptions, and a 450-action cap. There is no
+optimizer, epoch count, or method-training seed because its controller is
+deterministic and all learned components are frozen.
+
+\section{Results and scope}
+\begin{center}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Split & $n$ & Score & SR & steps \\
+\midrule
+Train CV & 806 & 97.9416 & 98.0149 & 125.39 \\
+Val seen & 91 & 95.6044 & 95.6044 & 121.57 \\
+Val unseen & 241 & 97.7962 & 97.9253 & 114.10 \\
+Released Test & 285 & hidden & 96.8421 & 126.84 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Values are percentages except episode count and mean steps. Released-Test SR
+is 276/285; it is not the hidden final ranking Score, which the organizers
+reconstruct from withheld dialogs and trajectories. Nine released-Test
+episodes stopped outside a goal after passing the strict visual gate. Exact
+text equality is checkpoint-sensitive and exhaustive DFS is route-inefficient.
+
+The method was frozen from train-only evidence before one final official execution;
+official outcomes did not change it. Earlier project variants had accessed
+official validation and released-Test inputs/results, so we do not claim
+project-wide Test blindness. The submitted policy uses only natural-language
+Guide--Navigator communication and makes one terminal decision. Source,
+configuration, exact submission, aggregate evidence, weights, seeds, hashes,
+and reproduction commands accompany this report. Compliance is confirmed in
+\texttt{RULES\_CONFIRMATION.md}, with the target-only signature and historical
+exposure disclosed for organizer review.
+\end{multicols}
+\end{document}
